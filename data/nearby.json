@@ -1,8 +1,8 @@
 {
-  "station_id": "3942",
-  "station": "Q8 easy Anderlecht",
+  "station_id": "2032",
+  "station": "Shell Express Anderlecht Boulevard Industriel",
   "municipality": "Anderlecht",
-  "price": 1.604,
-  "distance_km": 1.8,
-  "changed_at": "2026-12-05T15:20:57+00:00"
+  "price": 1.63,
+  "distance_km": 1.71,
+  "changed_at": "2026-12-07T18:46:26+00:00"
 }
