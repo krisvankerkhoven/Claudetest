@@ -1,8 +1,8 @@
 {
-  "station_id": "2032",
-  "station": "Shell Express Anderlecht Boulevard Industriel",
+  "station_id": "2110",
+  "station": "Shell Express Anderlecht",
   "municipality": "Anderlecht",
-  "price": 1.63,
-  "distance_km": 1.71,
-  "changed_at": "2026-12-07T18:46:26+00:00"
+  "price": 1.605,
+  "distance_km": 0.7,
+  "changed_at": "2026-12-08T17:51:58+00:00"
 }
