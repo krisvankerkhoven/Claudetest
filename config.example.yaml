@@ -14,6 +14,11 @@ stations:
     # Enkel E10 (Euro95) opvolgen voor dit station.
     fuels: [euro95]
 
+  - name: "Gabriels Sint-Martens-Latem"
+    url: "https://carbu.com/belgie/index.php/station/gabriels/sint-martens-latem/9830/4322"
+    # Enkel E10 (Euro95) opvolgen voor dit station.
+    fuels: [euro95]
+
   # Voeg hier extra tankstations toe:
   # - name: "Q8 Voorbeeld"
   #   url: "https://..."
