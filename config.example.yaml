@@ -9,15 +9,12 @@ stations:
     # Enkel E10 (Euro95) opvolgen voor dit station. Leeg ([]) = alles wat gevonden wordt.
     fuels: [euro95]
 
-  - name: "Shell Express Anderlecht"
-    url: "https://carbu.com/belgie/index.php/station/shell-express/anderlecht/1070/2112"
-    # Enkel E10 (Euro95) opvolgen voor dit station.
-    fuels: [euro95]
-
-  - name: "Gabriels Sint-Martens-Latem"
-    url: "https://carbu.com/belgie/index.php/station/gabriels/sint-martens-latem/9830/4322"
-    # Enkel E10 (Euro95) opvolgen voor dit station.
-    fuels: [euro95]
+  # Shell Express Anderlecht en Gabriels Sint-Martens-Latem staan hier bewust niet
+  # meer: hun prijzen kwamen van carbu.com, dat sinds 17 dec 2026 vanaf
+  # hostingnetwerken een 403 "Automated access is not permitted" geeft en
+  # automatische toegang expliciet verbiedt. Er is geen toegestane vervangende
+  # bron gevonden: gabriels.be toont geen prijzen op de stationspagina's en de
+  # Shell-stationlocator bevat geen prijzen per station.
 
   # Voeg hier extra tankstations toe:
   # - name: "Q8 Voorbeeld"

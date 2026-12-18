@@ -59,6 +59,7 @@ def run(config_path: str, dry_run: bool) -> int:
         )
 
     exit_code = 0
+    stations_ok = 0
     for station in config.stations:
         prices = _fetch_prices_with_retry(station.url, station.name)
 
@@ -72,9 +73,9 @@ def run(config_path: str, dry_run: bool) -> int:
                 "aangepast worden.",
                 station.url, MAX_ATTEMPTS,
             )
-            exit_code = 1
             continue
 
+        stations_ok += 1
         log.info("%s: %s", station.name, prices)
 
         changes = store.diff_and_update(station.name, prices)
@@ -104,6 +105,12 @@ def run(config_path: str, dry_run: bool) -> int:
 
     if not dry_run:
         store.save()
+
+    # Eén falend station mag de run (en de commit van prices.json) niet blokkeren;
+    # pas als geen enkel station prijzen opleverde, faalt de run.
+    if config.stations and not stations_ok:
+        log.error("Geen enkel station leverde prijzen op.")
+        exit_code = 1
 
     return exit_code
 
