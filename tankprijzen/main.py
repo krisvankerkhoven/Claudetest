@@ -59,6 +59,7 @@ def run(config_path: str, dry_run: bool) -> int:
         )
 
     exit_code = 0
+    fetched_any = False
     for station in config.stations:
         prices = _fetch_prices_with_retry(station.url, station.name)
 
@@ -72,9 +73,9 @@ def run(config_path: str, dry_run: bool) -> int:
                 "aangepast worden.",
                 station.url, MAX_ATTEMPTS,
             )
-            exit_code = 1
             continue
 
+        fetched_any = True
         log.info("%s: %s", station.name, prices)
 
         changes = store.diff_and_update(station.name, prices)
@@ -105,6 +106,8 @@ def run(config_path: str, dry_run: bool) -> int:
     if not dry_run:
         store.save()
 
+    if not fetched_any:
+        exit_code = 1
     return exit_code
 
 
