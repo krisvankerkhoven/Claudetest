@@ -143,12 +143,21 @@ def _fetch_rendered(url: str) -> str:
 
 
 def fetch_prices(url: str) -> dict[str, float]:
-    """Geeft {brandstof: prijs} terug voor de gegeven tankstation-URL."""
-    html = _fetch_static(url)
-    prices = _parse_html(html)
-    if prices:
-        return prices
+    """Geeft {brandstof: prijs} terug voor de gegeven tankstation-URL.
 
-    log.info("Geen prijzen in statische HTML voor %s, probeer gerenderde pagina.", url)
+    Een HTTP-fout op de statische fetch (bv. 403 van de bronsite) telt net als
+    een lege pagina: dan wordt de gerenderde pagina geprobeerd in plaats van de
+    hele run te laten crashen.
+    """
+    try:
+        html = _fetch_static(url)
+    except requests.RequestException as exc:
+        log.info("Statische fetch mislukt voor %s (%s), probeer gerenderde pagina.", url, exc)
+    else:
+        prices = _parse_html(html)
+        if prices:
+            return prices
+        log.info("Geen prijzen in statische HTML voor %s, probeer gerenderde pagina.", url)
+
     html = _fetch_rendered(url)
     return _parse_html(html)
