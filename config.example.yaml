@@ -10,12 +10,12 @@ stations:
     fuels: [euro95]
 
   - name: "Shell Express Anderlecht"
-    url: "https://carbu.com/belgie/index.php/station/shell-express/anderlecht/1070/2112"
+    url: "https://pompwijzer.nl/station/shell-anderlecht-ninoofsesteenweg"
     # Enkel E10 (Euro95) opvolgen voor dit station.
     fuels: [euro95]
 
   - name: "Gabriels Sint-Martens-Latem"
-    url: "https://carbu.com/belgie/index.php/station/gabriels/sint-martens-latem/9830/4322"
+    url: "https://pompwijzer.nl/station/gabriels-sint-martens-latem-kortrijksesteenweg"
     # Enkel E10 (Euro95) opvolgen voor dit station.
     fuels: [euro95]
 

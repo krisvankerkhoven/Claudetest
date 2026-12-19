@@ -63,6 +63,22 @@ def _parse_price(text: str) -> float | None:
     return float(match.group(1).replace(",", "."))
 
 
+def _iter_offers(item: dict):
+    """Yield (offer, brandstofnaam) voor zowel schema.org Product.offers als GasStation.makesOffer."""
+    for offer in _as_list(item.get("offers")):
+        if isinstance(offer, dict):
+            yield offer, item.get("name", "")
+    for offer in _as_list(item.get("makesOffer")):
+        if isinstance(offer, dict):
+            yield offer, (offer.get("itemOffered") or {}).get("name", "")
+
+
+def _as_list(value) -> list:
+    if not value:
+        return []
+    return value if isinstance(value, list) else [value]
+
+
 def _from_json_ld(soup: BeautifulSoup) -> dict[str, float]:
     prices: dict[str, float] = {}
     for script in soup.find_all("script", type="application/ld+json"):
@@ -73,12 +89,9 @@ def _from_json_ld(soup: BeautifulSoup) -> dict[str, float]:
 
         items = data if isinstance(data, list) else [data]
         for item in items:
-            offers = item.get("offers") if isinstance(item, dict) else None
-            if not offers:
+            if not isinstance(item, dict):
                 continue
-            offers = offers if isinstance(offers, list) else [offers]
-            for offer in offers:
-                name = item.get("name", "")
+            for offer, name in _iter_offers(item):
                 price = offer.get("price")
                 fuel = _normalize_fuel(name)
                 if fuel and price is not None:
