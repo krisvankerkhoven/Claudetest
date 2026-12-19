@@ -135,7 +135,8 @@ def _fetch_rendered(url: str) -> str:
         browser = p.chromium.launch()
         try:
             page = browser.new_page(user_agent=USER_AGENT)
-            page.goto(url, wait_until="networkidle", timeout=30_000)
+            page.goto(url, wait_until="domcontentloaded", timeout=30_000)
+            page.wait_for_timeout(5_000)
             html = page.content()
         finally:
             browser.close()
